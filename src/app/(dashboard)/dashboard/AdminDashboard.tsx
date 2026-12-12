@@ -4,7 +4,6 @@ import { BarChart } from "@/components/ui/BarChart";
 import { Card } from "@/components/ui/Card";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { StatCard } from "@/components/ui/StatCard";
-import { Badge } from "@/components/ui/Badge";
 import { centreSummary, dailyTrend, lowAttendance, pendingToday, staffAttendanceOn } from "@/services/attendance";
 import { listActivities, listEnquiries } from "@/services/comms";
 import { listStaff, listStudents } from "@/services/people";
@@ -57,7 +56,7 @@ export async function AdminDashboard() {
               {low.slice(0, 5).map(({ student, summary }) => (
                 <li key={student.id} className="flex items-center justify-between gap-2">
                   <Link href={`/students/${student.id}`} className="font-medium hover:text-brand">{student.name}</Link>
-                  <Badge value="absent" label={`${summary.percent}%`} />
+                  <span className="text-xs font-semibold text-rose-700">{summary.percent}%</span>
                 </li>
               ))}
             </ul>

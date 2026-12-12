@@ -12,7 +12,7 @@ Open http://localhost:3000 and pick a login type. Demo accounts (temporary, demo
 
 | Login | Email | Password |
 |---|---|---|
-| Admin | admin@sciencevision.test | admin123 |
+| Admin | fullstacksolutions@gmail.com | admin123 |
 | Staff | asha@sciencevision.test | staff123 |
 | Student | anil@example.com | student123 |
 

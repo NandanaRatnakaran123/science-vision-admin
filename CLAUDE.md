@@ -60,7 +60,7 @@ Role access: admin = everything; staff = own batches only (attendance, students,
 
 ## Auth (currently DEMO)
 
-- Login rules are not decided yet. Demo accounts are in `lib/demo-users.ts` (admin `admin@sciencevision.test`/`admin123`, staff `asha@sciencevision.test`/`staff123`, student `anil@example.com`/`student123`). Plaintext passwords: replace with a user table and hashed passwords.
+- Login rules are not decided yet. Demo accounts are in `lib/demo-users.ts` (admin `fullstacksolutions@gmail.com`/`admin123`, staff `asha@sciencevision.test`/`staff123`, student `anil@example.com`/`student123`). The login screen is one-click: the email is preset and the password field is hidden. Plaintext passwords: replace with a user table and hashed passwords.
 - Session = HMAC-signed httpOnly cookie `sv_session` (`lib/session.ts`, key `SESSION_SECRET`; a dev fallback is used outside production, and production throws if it is unset). Signed, not encrypted.
 - `middleware.ts` only checks cookie presence. Real verification and role checks happen in `requireUser` (layout, pages, actions). Keep authorization in server code.
 

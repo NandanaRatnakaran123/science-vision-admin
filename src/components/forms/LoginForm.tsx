@@ -6,10 +6,11 @@ import { Field, Input } from "@/components/ui/Field";
 import { cn } from "@/lib/utils";
 import type { Role } from "@/types";
 
-const ROLES: { value: Role; label: string; hint: string }[] = [
-  { value: "admin", label: "Admin", hint: "admin@sciencevision.test / admin123" },
-  { value: "staff", label: "Staff", hint: "asha@sciencevision.test / staff123" },
-  { value: "student", label: "Student", hint: "anil@example.com / student123" },
+// DEMO: one-click sign-in. Each role's account is preset and the password is sent for the user.
+const ROLES: { value: Role; label: string; email: string; password: string }[] = [
+  { value: "admin", label: "Admin", email: "fullstacksolutions@gmail.com", password: "admin123" },
+  { value: "staff", label: "Staff", email: "asha@sciencevision.test", password: "staff123" },
+  { value: "student", label: "Student", email: "anil@example.com", password: "student123" },
 ];
 
 export function LoginForm() {
@@ -26,10 +27,10 @@ export function LoginForm() {
     const res = await fetch("/api/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...data, role }),
+      body: JSON.stringify({ ...data, password: current.password, role }),
     });
     setLoading(false);
-    if (!res.ok) return setError("Invalid email or password for this login type.");
+    if (!res.ok) return setError("Could not sign in. Please try again.");
     router.push("/dashboard");
     router.refresh();
   }
@@ -51,13 +52,9 @@ export function LoginForm() {
           </button>
         ))}
       </div>
-      <Field label="Email"><Input name="email" type="email" required autoComplete="username" /></Field>
-      <Field label="Password"><Input name="password" type="password" required autoComplete="current-password" /></Field>
+      <Field label="Email"><Input key={role} name="email" type="email" defaultValue={current.email} readOnly /></Field>
       {error && <p role="alert" className="text-sm text-rose-600">{error}</p>}
       <Button type="submit" disabled={loading}>{loading ? "Signing in…" : `Sign in as ${current.label}`}</Button>
-      <p className="rounded-lg bg-amber-50 p-3 text-xs text-amber-800">
-        <strong>Demo login</strong> ({current.label}): {current.hint}
-      </p>
     </form>
   );
 }
